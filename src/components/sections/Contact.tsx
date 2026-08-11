@@ -33,7 +33,7 @@ export default function Contact() {
                       WhatsApp
                     </h3>
                     <p className="text-[length:var(--text-body-sm)] text-text-muted mt-1">
-                      Respuesta directa y rápida.
+                      Contacto directo.
                     </p>
                     <p className="text-[length:var(--text-caption)] text-text-subtle mt-1">
                       Número pendiente de confirmar

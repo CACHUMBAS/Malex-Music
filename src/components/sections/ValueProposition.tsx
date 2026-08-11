@@ -18,10 +18,10 @@ const values = [
   },
   {
     icon: Headphones,
-    title: "Entorno profesional",
+    title: "Enfoque Profesional",
     description:
-      "Aprende con instrumentos y equipamiento real en un espacio preparado para hacer música de verdad.",
-    /* TODO: Especificar equipamiento técnico definitivo */
+      "Formación orientada a la práctica real con instrumentos y recursos profesionales preparados para el aprendizaje.",
+    /* TODO: Especificar equipamiento e instalaciones definitivas */
   },
 ];
 

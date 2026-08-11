@@ -33,8 +33,8 @@ export default function Methodology() {
         <RevealOnScroll>
           <SectionHeading
             overline="Metodología"
-            title="Un camino progresivo desde el primer día"
-            subtitle="No importa tu nivel. La metodología se adapta para que avances a tu ritmo, siempre tocando música real."
+            title="Un camino progresivo adaptado a cada alumno"
+            subtitle="Una metodología estructurada para avanzar de forma constante, basada en la práctica musical."
             centered
           />
         </RevealOnScroll>
