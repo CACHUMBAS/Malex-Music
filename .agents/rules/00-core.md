@@ -5,6 +5,7 @@ Antes de realizar cualquier trabajo en este repositorio, se deben consultar y re
 - [AGENTS.md](file:///c:/Users/ffran/OneDrive/Im%C3%A1genes/Documentos/MALEX%20MUSIC/AGENTS.md)
 - [PROJECT.md](file:///c:/Users/ffran/OneDrive/Im%C3%A1genes/Documentos/MALEX%20MUSIC/PROJECT.md)
 - [ARCHITECTURE.md](file:///c:/Users/ffran/OneDrive/Im%C3%A1genes/Documentos/MALEX%20MUSIC/ARCHITECTURE.md)
+- [Política Git (.agents/rules/git.md)](file:///c:/Users/ffran/OneDrive/Im%C3%A1genes/Documentos/MALEX%20MUSIC/.agents/rules/git.md)
 - Archivos aplicables en [docs/](file:///c:/Users/ffran/OneDrive/Im%C3%A1genes/Documentos/MALEX%20MUSIC/docs)
 
 ## Prohibiciones Estrictas

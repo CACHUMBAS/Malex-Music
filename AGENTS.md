@@ -34,6 +34,12 @@ Antes de realizar cualquier propuesta o modificación en la base de código, deb
   * Respetar siempre la preferencia del usuario `prefers-reduced-motion`.
 * **Alcance Escrupuloso**: No realizar refactorizaciones no solicitadas ni cambios fuera del alcance definido para la tarea actual.
 
+## Política Git
+* **Protección de `main`**: Rama `main` protegida conceptualmente. Trabajar en ramas aisladas o Git worktrees para features o cambios no triviales.
+* **Commits**: Permitidos tras verificación limpia (DoD). No incluir `.env`, secretos ni datos sensibles.
+* **Push & Merge**: Requerida aprobación previa del usuario para `git push`. Sin merges automáticos a `main`. Prohibido `force push` (`--force` / `--force-with-lease`) y eliminación no autorizada de ramas remotas.
+* Consultar la política completa en [.agents/rules/git.md](file:///c:/Users/ffran/OneDrive/Im%C3%A1genes/Documentos/MALEX%20MUSIC/.agents/rules/git.md).
+
 ## Definition of Done (DoD)
 
 Para considerar completada cualquier tarea, se deben verificar y cumplir los siguientes puntos:
