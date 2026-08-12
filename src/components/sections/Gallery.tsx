@@ -51,7 +51,7 @@ export default function Gallery() {
                 className="lg:col-span-3"
               >
                 <VideoPlayer
-                  src="/Cajo_n 2.0_4K.mp4"
+                  src="/cajon_web.mp4"
                   poster="/ale6.jpg"
                   posterAlt="Malex tocando el cajón flamenco en directo"
                   label="Cajón Flamenco"
@@ -67,7 +67,7 @@ export default function Gallery() {
                 className="lg:col-span-2"
               >
                 <VideoPlayer
-                  src="/Malex_Bateria.mp4"
+                  src="/bateria_web.mp4"
                   poster="/IMG_0266.JPG"
                   posterAlt="Malex tocando la batería con energía"
                   label="Batería"

@@ -44,4 +44,7 @@ next-env.d.ts
 *.mp4
 *.mov
 *.avi
+!public/cajon_web.mp4
+!public/bateria_web.mp4
+
 
