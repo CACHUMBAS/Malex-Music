@@ -1,8 +1,9 @@
 # PROJECT — MALEX 2.0
 
 ## Visión General
-* **Proyecto**: MALEX 2.0
-* **Objetivo**: Reconstruir desde cero la web de Malex.
+* **Marca Comercial / Nombre de la Web**: **MALEX MUSIC**
+* **Nombre de Proyecto Interno**: MALEX 2.0 (versión mejorada de la web)
+* **Objetivo**: Reconstruir desde cero la web oficial de MALEX MUSIC.
 
 ## Dirección Creativa y Técnica
 * Web premium, moderna y rápida.
@@ -23,12 +24,23 @@ Un artista profesional que además enseña música, diferenciándose claramente 
   * Producción musical.
   * Grabación de percusión.
 
+## Dirección Visual Validada
+* **Concepto**: "Ritmo en movimiento".
+* **Fondos**: Predominantemente oscuros (base `#0A0A0A`).
+* **Naranja de marca**: Seleccionado `#E8631C` como punto medio entre identidad actual y contraste accesible.
+* **Uso del naranja**: Acento rítmico (CTAs, estados activos, detalles). No como color de superficie masivo.
+* **Fotografía**: Protagonista absoluto del diseño. Real, no stock.
+* **Tipografía**: Display editorial + sans-serif UI (Geist Sans). Escala responsive con `clamp()`.
+* **Identidad retenida**: Naranja, personalidad musical, y cercanía del artista.
+* **Identidad descartada**: Plantilla Hostinger y estética de template genérico.
+
 ---
 
 ## Información Pendiente de Definir (TODO)
-* `TODO`: Paleta cromática secundaria y de soporte (definición exacta en `docs/DESIGN_SYSTEM.md`).
-* `TODO`: Tipografías finales y jerarquía visual detallada.
+* `TODO`: Fuente Display definitiva (ver `docs/DESIGN_SYSTEM.md`).
+* `TODO`: Ratificación visual del naranja `#E8631C` sobre fotografías reales.
 * `TODO`: Estructura final de páginas y mapa del sitio (`docs/UX.md`).
 * `TODO`: Textos finales y copys comerciales (`docs/CONTENT.md`).
 * `TODO`: Estrategia de palabras clave y metadatos SEO (`docs/SEO.md`).
 * `TODO`: Assets multimedia definitivos (fotografías, audios y vídeos reales).
+
