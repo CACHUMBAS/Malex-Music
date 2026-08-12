@@ -120,7 +120,7 @@ export default function Hero() {
              *   -movflags +faststart "cajon_hero_720p.mp4"
              */}
             <source
-              src="/Cajo_n 2.0_4K.mp4"
+              src="/cajon_web.mp4"
               type="video/mp4"
             />
           </video>
