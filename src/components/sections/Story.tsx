@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Button from "@/components/ui/Button";
 import RevealOnScroll from "@/components/motion/RevealOnScroll";
 
@@ -10,25 +11,26 @@ export default function Story() {
     >
       <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Image placeholder */}
-          {/* TODO: Sustituir por fotografía real de Malex */}
+          {/* Narrative Image */}
           <RevealOnScroll direction="left">
             <div
-              className="relative aspect-[3/4] lg:aspect-[4/5] rounded-xl overflow-hidden bg-surface-elevated"
+              className="relative aspect-[4/5] lg:aspect-[2/3] rounded-xl overflow-hidden shadow-2xl"
               aria-hidden="true"
             >
+              <Image 
+                src="/ale6.jpg"
+                alt="Malex sentado en el cajón reflexionando"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-[center_30%]"
+              />
               <div
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(160deg, rgba(232, 99, 28, 0.05) 0%, rgba(28, 28, 28, 1) 50%, rgba(10, 10, 10, 0.95) 100%)",
+                    "linear-gradient(160deg, rgba(10, 10, 10, 0.1) 0%, rgba(10, 10, 10, 0.4) 100%)",
                 }}
               />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-[length:var(--text-display)] font-[family-name:var(--font-display)] font-extrabold text-text-subtle opacity-10 select-none">
-                  M
-                </span>
-              </div>
             </div>
           </RevealOnScroll>
 

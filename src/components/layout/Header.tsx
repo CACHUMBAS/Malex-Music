@@ -2,6 +2,7 @@ import Link from "next/link";
 import HeaderScroll from "@/components/layout/HeaderScroll";
 import MobileMenu from "@/components/layout/MobileMenu";
 import Button from "@/components/ui/Button";
+import { SITE_CONFIG } from "@/config/site";
 
 function WhatsAppIcon({ className = "" }: { className?: string }) {
   return (
@@ -20,76 +21,74 @@ function WhatsAppIcon({ className = "" }: { className?: string }) {
 }
 
 const navLinks = [
-  { label: "Clases", href: "/clases" },
-  { label: "Producción Musical", href: "/produccion-musical" },
+  { label: "Batería", href: "/clases/bateria" },
+  { label: "Cajón", href: "/clases/cajon" },
+  { label: "Producción", href: "/produccion-musical" },
   { label: "Grabación", href: "/grabacion-percusion" },
   { label: "Sobre Malex", href: "/malex" },
-  { label: "Galería", href: "/galeria" },
 ];
 
 export default function Header() {
   return (
     <HeaderScroll>
-      <div className="mx-auto max-w-[var(--container-wide)] px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
-          {/* Logo — Discreto, tipografía semibold elegante */}
-          <Link
-            href="/"
-            className="text-base lg:text-lg font-bold text-text tracking-tight shrink-0 hover:text-brand transition-colors"
-          >
-            MALEX MUSIC
-          </Link>
+      <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
+        {/* Brand Logo */}
+        <Link
+          href="/"
+          className="text-lg sm:text-xl font-bold tracking-tight text-text hover:text-brand transition-colors duration-[var(--duration-fast)]"
+        >
+          MALEX<span className="text-brand font-medium ml-1">MUSIC</span>
+        </Link>
 
-          {/* Desktop nav — center, amplio spacing y opacidad suave */}
-          <nav
-            className="hidden lg:flex items-center gap-1"
-            aria-label="Navegación principal"
-          >
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={[
-                  "px-3.5 py-2 rounded-md",
-                  "text-[length:var(--text-body-sm)] font-medium",
-                  "text-text-muted hover:text-text hover:bg-surface-elevated/50",
-                  "transition-all duration-[var(--duration-fast)]",
-                ].join(" ")}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-
-          {/* Right side: actions */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* WhatsApp button — circular, reconocible, accesible */}
-            {/* TODO: Sustituir href por enlace directo wa.me cuando el número oficial esté confirmado */}
-            <a
-              href="#"
-              aria-label="Hablar con Malex por WhatsApp"
+        {/* Desktop Navigation */}
+        <nav
+          aria-label="Navegación principal"
+          className="hidden md:flex items-center gap-1 lg:gap-2"
+        >
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
               className={[
-                "flex items-center justify-center",
-                "w-10 h-10 rounded-full",
-                "bg-surface border border-border text-text-muted",
-                "hover:text-[#25D366] hover:border-[#25D366]/40 hover:bg-[#25D366]/10",
+                "px-3 py-2 rounded-md text-[length:var(--text-nav)] font-medium",
+                "text-text-muted hover:text-text hover:bg-surface-elevated/50",
                 "transition-all duration-[var(--duration-fast)]",
-                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
               ].join(" ")}
             >
-              <WhatsAppIcon />
-            </a>
+              {link.label}
+            </Link>
+          ))}
+        </nav>
 
-            {/* Desktop CTA */}
-            <div className="hidden lg:block">
-              <Button href="/contacto" variant="primary">
-                Quiero probar una clase
-              </Button>
-            </div>
+        {/* Right side: actions */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          {/* WhatsApp button — circular, reconocible, accesible */}
+          <a
+            href={SITE_CONFIG.contact.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Hablar con Malex por WhatsApp"
+            className={[
+              "flex items-center justify-center",
+              "w-10 h-10 rounded-full",
+              "bg-surface border border-border text-text-muted",
+              "hover:text-[#25D366] hover:border-[#25D366]/40 hover:bg-[#25D366]/10",
+              "transition-all duration-[var(--duration-fast)]",
+              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+            ].join(" ")}
+          >
+            <WhatsAppIcon />
+          </a>
 
-            {/* Mobile hamburger menu */}
-            <MobileMenu />
+          {/* Desktop CTA */}
+          <div className="hidden lg:block">
+            <Button href="/contacto" variant="primary">
+              Quiero probar una clase
+            </Button>
           </div>
+
+          {/* Mobile hamburger menu */}
+          <MobileMenu />
         </div>
       </div>
     </HeaderScroll>

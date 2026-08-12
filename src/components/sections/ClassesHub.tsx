@@ -1,4 +1,5 @@
 import { Drum, Hand } from "lucide-react";
+import Image from "next/image";
 import Button from "@/components/ui/Button";
 import SectionHeading from "@/components/ui/SectionHeading";
 import RevealOnScroll from "@/components/motion/RevealOnScroll";
@@ -33,26 +34,26 @@ export default function ClassesHub() {
                   "hover:border-brand/40 transition-all duration-[var(--duration-slow)]",
                 ].join(" ")}
               >
-                {/* Background visual placeholder for real Batería photography */}
-                {/* TODO: Sustituir por fotografía real de batería de alto impacto */}
+                {/* Background visual Batería photography */}
                 <div
-                  className="absolute inset-0 pointer-events-none"
+                  className="absolute inset-0 pointer-events-none overflow-hidden"
                   aria-hidden="true"
                 >
+                  <Image 
+                    src="/L1076627-2.jpg" 
+                    alt="Malex tocando batería y percusión en directo"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 60vw"
+                    className="object-cover object-[center_30%] opacity-90 group-hover:scale-105 transition-transform duration-[var(--duration-slow)]"
+                  />
                   <div
                     className="absolute inset-0"
                     style={{
                       background: [
-                        "radial-gradient(ellipse 90% 70% at 80% 20%, rgba(232, 99, 28, 0.12) 0%, transparent 60%)",
-                        "linear-gradient(180deg, rgba(20, 20, 20, 0.4) 0%, rgba(14, 14, 14, 0.95) 75%, #0A0A0A 100%)",
+                        "radial-gradient(ellipse 90% 70% at 80% 20%, rgba(232, 99, 28, 0.25) 0%, transparent 60%)",
+                        "linear-gradient(180deg, rgba(20, 20, 20, 0.6) 0%, rgba(14, 14, 14, 0.95) 75%, #0A0A0A 100%)",
                       ].join(", "),
                     }}
-                  />
-                  {/* Subtle decorative icon watermark */}
-                  <Drum
-                    size={180}
-                    className="absolute -right-6 -bottom-6 text-text-subtle opacity-10 group-hover:opacity-15 transition-opacity duration-[var(--duration-slow)]"
-                    strokeWidth={0.75}
                   />
                 </div>
 
@@ -97,25 +98,26 @@ export default function ClassesHub() {
                   "hover:border-brand/40 transition-all duration-[var(--duration-slow)]",
                 ].join(" ")}
               >
-                {/* Background visual placeholder for real Cajón photography */}
-                {/* TODO: Sustituir por fotografía real de cajón flamenco */}
+                {/* Background visual Cajón photography */}
                 <div
-                  className="absolute inset-0 pointer-events-none"
+                  className="absolute inset-0 pointer-events-none overflow-hidden"
                   aria-hidden="true"
                 >
+                  <Image 
+                    src="/IMG_0265.JPG" 
+                    alt="Malex tocando el cajón flamenco en escenario"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover object-[center_40%] opacity-90 group-hover:scale-105 transition-transform duration-[var(--duration-slow)]"
+                  />
                   <div
                     className="absolute inset-0"
                     style={{
                       background: [
-                        "radial-gradient(ellipse 80% 60% at 20% 80%, rgba(232, 99, 28, 0.08) 0%, transparent 65%)",
-                        "linear-gradient(180deg, rgba(28, 28, 28, 0.5) 0%, rgba(16, 16, 16, 0.95) 75%, #0A0A0A 100%)",
+                        "radial-gradient(ellipse 80% 60% at 20% 80%, rgba(232, 99, 28, 0.2) 0%, transparent 65%)",
+                        "linear-gradient(180deg, rgba(28, 28, 28, 0.6) 0%, rgba(16, 16, 16, 0.95) 75%, #0A0A0A 100%)",
                       ].join(", "),
                     }}
-                  />
-                  <Hand
-                    size={160}
-                    className="absolute -left-6 -bottom-6 text-text-subtle opacity-10 group-hover:opacity-15 transition-opacity duration-[var(--duration-slow)]"
-                    strokeWidth={0.75}
                   />
                 </div>
 

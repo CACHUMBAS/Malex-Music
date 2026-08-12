@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Button from "@/components/ui/Button";
 import RevealOnScroll from "@/components/motion/RevealOnScroll";
 
@@ -8,16 +9,25 @@ export default function FinalCTA() {
       style={{ paddingBlock: "var(--section-padding-y)" }}
       aria-label="Llamada a la acción final"
     >
-      {/* Background — elevated surface with subtle brand accent */}
+      {/* Background with real photography */}
       <div
-        className="absolute inset-0 bg-surface-elevated"
+        className="absolute inset-0 bg-background overflow-hidden"
         aria-hidden="true"
       >
+        <Image 
+          src="/TARREGAPORBULERIAS_022.jpg"
+          alt="Banda tocando en gran escenario"
+          fill
+          sizes="100vw"
+          className="object-cover object-[center_40%] opacity-40 grayscale"
+        />
         <div
           className="absolute inset-0"
           style={{
-            background:
-              "radial-gradient(ellipse 70% 50% at 50% 100%, rgba(232, 99, 28, 0.06) 0%, transparent 70%)",
+            background: [
+              "radial-gradient(ellipse 70% 50% at 50% 100%, rgba(232, 99, 28, 0.15) 0%, transparent 80%)",
+              "linear-gradient(0deg, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.7) 100%)"
+            ].join(", "),
           }}
         />
       </div>

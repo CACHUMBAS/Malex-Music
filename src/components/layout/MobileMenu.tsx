@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { X } from "lucide-react";
 import Button from "@/components/ui/Button";
+import { SITE_CONFIG } from "@/config/site";
 
 const navLinks = [
   { label: "Clases", href: "/clases" },
@@ -181,9 +182,10 @@ export default function MobileMenu() {
               <Button href="/contacto" className="w-full" variant="primary">
                 Quiero probar una clase
               </Button>
-              {/* TODO: Enlace real wa.me cuando esté confirmado el número */}
               <a
-                href="#"
+                href={SITE_CONFIG.contact.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={close}
                 aria-label="Hablar con Malex por WhatsApp"
                 className={[

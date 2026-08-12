@@ -1,6 +1,7 @@
 import { MessageCircle, Mail, MapPin } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import RevealOnScroll from "@/components/motion/RevealOnScroll";
+import { SITE_CONFIG } from "@/config/site";
 
 export default function Contact() {
   return (
@@ -23,42 +24,48 @@ export default function Contact() {
 
               <div className="mt-10 space-y-6">
                 {/* WhatsApp */}
-                {/* TODO: Enlace real cuando se confirme número */}
-                <div className="flex items-start gap-4">
-                  <div className="flex items-center justify-center w-11 h-11 rounded-lg bg-brand-subtle text-brand shrink-0">
+                <a
+                  href={SITE_CONFIG.contact.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-4 group p-2 -m-2 rounded-lg hover:bg-surface transition-colors"
+                >
+                  <div className="flex items-center justify-center w-11 h-11 rounded-lg bg-brand-subtle text-brand shrink-0 group-hover:bg-[#25D366]/20 group-hover:text-[#25D366] transition-colors">
                     <MessageCircle size={20} aria-hidden="true" />
                   </div>
                   <div>
-                    <h3 className="text-[length:var(--text-body)] font-semibold text-text">
+                    <h3 className="text-[length:var(--text-body)] font-semibold text-text group-hover:text-brand transition-colors">
                       WhatsApp
                     </h3>
                     <p className="text-[length:var(--text-body-sm)] text-text-muted mt-1">
-                      Contacto directo.
+                      Contacto directo y respuesta rápida.
                     </p>
-                    <p className="text-[length:var(--text-caption)] text-text-subtle mt-1">
-                      Número pendiente de confirmar
+                    <p className="text-[length:var(--text-body-sm)] font-medium text-brand mt-1">
+                      {SITE_CONFIG.contact.phoneDisplay}
                     </p>
                   </div>
-                </div>
+                </a>
 
                 {/* Email */}
-                {/* TODO: Email de contacto por confirmar */}
-                <div className="flex items-start gap-4">
-                  <div className="flex items-center justify-center w-11 h-11 rounded-lg bg-brand-subtle text-brand shrink-0">
+                <a
+                  href={`mailto:${SITE_CONFIG.contact.email}`}
+                  className="flex items-start gap-4 group p-2 -m-2 rounded-lg hover:bg-surface transition-colors"
+                >
+                  <div className="flex items-center justify-center w-11 h-11 rounded-lg bg-brand-subtle text-brand shrink-0 group-hover:bg-brand/20 transition-colors">
                     <Mail size={20} aria-hidden="true" />
                   </div>
                   <div>
-                    <h3 className="text-[length:var(--text-body)] font-semibold text-text">
+                    <h3 className="text-[length:var(--text-body)] font-semibold text-text group-hover:text-brand transition-colors">
                       Email
                     </h3>
                     <p className="text-[length:var(--text-body-sm)] text-text-muted mt-1">
                       Para consultas detalladas y proyectos.
                     </p>
-                    <p className="text-[length:var(--text-caption)] text-text-subtle mt-1">
-                      Dirección pendiente de confirmar
+                    <p className="text-[length:var(--text-body-sm)] font-medium text-brand mt-1">
+                      {SITE_CONFIG.contact.email}
                     </p>
                   </div>
-                </div>
+                </a>
 
                 {/* Location */}
                 {/* TODO: Dirección/ciudad física definitiva */}

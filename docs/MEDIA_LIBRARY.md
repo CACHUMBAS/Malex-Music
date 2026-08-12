@@ -132,3 +132,114 @@ Para construir visualmente la Homepage, se recomienda el siguiente uso de imáge
 4.  **Galería (si se implementa):** Integrar imágenes íntimas y callejeras como `DSC06195.JPG` y formaciones diferentes (`266597_2239184577808_1193840918_32834498_6642306_o.jpg`).
 
 Todas las imágenes tienen un carácter profundamente auténtico y orgánico. No deben recibir filtros pesados que las "plasticen"; el diseño (Design System) debe abrazar este look "crudo" de música en vivo (sombras duras, grano de película, desenfoques de movimiento).
+
+---
+
+## 5. Vídeos
+
+### 5.1 `Cajo_n 2.0_4K.mp4` — Malex tocando cajón
+
+| Propiedad | Valor |
+|---|---|
+| **Tipo** | Vídeo MP4 |
+| **Codec vídeo** | H.264 (AVC1) |
+| **Codec audio** | AAC (mp4a) |
+| **Resolución** | 3840 × 2160 (4K UHD) |
+| **Aspect ratio** | 16:9 |
+| **Duración** | 61.88 s (~1 min 2 s) |
+| **Tamaño** | **507.12 MB** |
+| **Pistas** | 3 (1 vídeo, 1 audio, 1 timecode) |
+| **Orientación** | Landscape |
+| **Contenido visual** | Malex tocando el cajón flamenco. Toma con buena iluminación y alta calidad. |
+| **Calidad** | Profesional, 4K nativo |
+| **Suitability web** | ⚠️ **No apto para uso directo en web** — 507 MB es inaceptable para streaming. Requiere transcoding a resolución y bitrate web. |
+
+**Uso actual:**
+- **Hero background** — como vídeo de fondo (`autoplay muted loop playsInline`).
+- **Galería** — como pieza de vídeo principal reproducible con sonido.
+
+**Optimización recomendada:**
+```bash
+# Variante Hero (muted, 720p, baja tasa de bits, sin audio)
+ffmpeg -i "Cajo_n 2.0_4K.mp4" -vf scale=1280:720 -c:v libx264 -crf 28 -preset slow -an -movflags +faststart "cajon_hero_720p.mp4"
+
+# Variante Galería (con audio, 720p, calidad media)
+ffmpeg -i "Cajo_n 2.0_4K.mp4" -vf scale=1280:720 -c:v libx264 -crf 23 -preset slow -c:a aac -b:a 128k -movflags +faststart "cajon_gallery_720p.mp4"
+```
+Resultado esperado: ~5-15 MB (Hero sin audio), ~15-25 MB (Galería con audio).
+
+---
+
+### 5.2 `Malex_Bateria.mp4` — Malex tocando batería
+
+| Propiedad | Valor |
+|---|---|
+| **Tipo** | Vídeo MP4 |
+| **Codec vídeo** | H.264 (AVC1) |
+| **Codec audio** | AAC (mp4a) |
+| **Resolución** | 1920 × 1080 (Full HD) |
+| **Aspect ratio** | 16:9 |
+| **Duración** | 49.05 s (~49 s) |
+| **Tamaño** | **135.37 MB** |
+| **Pistas** | 2 (1 vídeo, 1 audio) |
+| **Orientación** | Landscape |
+| **Contenido visual** | Malex tocando la batería con energía y técnica. |
+| **Calidad** | Profesional, Full HD |
+| **Suitability web** | ⚠️ **No apto para uso directo en web** — 135 MB excesivo para streaming. Requiere transcoding. |
+
+**Uso actual:**
+- **Galería** — como pieza de vídeo secundaria reproducible con sonido.
+
+**Optimización recomendada:**
+```bash
+ffmpeg -i "Malex_Bateria.mp4" -vf scale=1280:720 -c:v libx264 -crf 23 -preset slow -c:a aac -b:a 128k -movflags +faststart "bateria_gallery_720p.mp4"
+```
+Resultado esperado: ~10-20 MB.
+
+---
+
+## 6. Audio / Canciones
+
+### 6.1 `OTRAMIX.mp3`
+
+| Propiedad | Valor |
+|---|---|
+| **Tipo** | Audio MP3 |
+| **Codec** | MP3 |
+| **Bitrate** | 320 kbps (CBR) |
+| **Sample rate** | 44100 Hz |
+| **Canales** | 2 (estéreo) |
+| **Duración** | 56.14 s (~56 s) |
+| **Tamaño** | **2.14 MB** |
+| **Metadata** | ID3v1: title="OTRAMIX", year=2020. Sin artista/álbum. |
+| **Suitability web** | ✅ Apto para uso directo. Tamaño aceptable para streaming. |
+
+**Uso actual:**
+- **Galería** — pieza de audio con player personalizado.
+- Título provisional: "OTRAMIX" (del metadata ID3v1).
+
+---
+
+### 6.2 `Negri.wav`
+
+| Propiedad | Valor |
+|---|---|
+| **Tipo** | Audio WAV |
+| **Codec** | PCM 24-bit |
+| **Sample rate** | 44100 Hz |
+| **Canales** | 2 (estéreo) |
+| **Duración** | 58.83 s (~59 s) |
+| **Tamaño** | **14.93 MB** |
+| **Metadata** | Creado en Pro Tools, fecha: 2020-09-1. Sin título metadata. |
+| **Suitability web** | ⚠️ **Pesado para web** — 14.93 MB de PCM sin comprimir. Funcional pero se recomienda conversión a MP3/AAC. |
+
+**Uso actual:**
+- **Galería** — pieza de audio con player personalizado.
+- Título provisional: "Negri" (del nombre de archivo).
+
+**Optimización recomendada:**
+```bash
+ffmpeg -i "Negri.wav" -c:a libmp3lame -b:a 192k "negri.mp3"
+```
+Resultado esperado: ~1.5 MB.
+

@@ -11,6 +11,8 @@ interface ButtonProps {
   type?: "button" | "submit";
   onClick?: () => void;
   ariaLabel?: string;
+  target?: string;
+  rel?: string;
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
@@ -50,12 +52,20 @@ export default function Button({
   disabled = false,
   type = "button",
   ariaLabel,
+  target,
+  rel,
 }: ButtonProps) {
   const classes = `${baseStyles} ${variantStyles[variant]} ${className}`;
 
   if (href && !disabled) {
     return (
-      <Link href={href} className={classes} aria-label={ariaLabel}>
+      <Link
+        href={href}
+        className={classes}
+        aria-label={ariaLabel}
+        target={target}
+        rel={rel}
+      >
         {children}
       </Link>
     );
